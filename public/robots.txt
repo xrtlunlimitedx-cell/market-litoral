@@ -1,0 +1,13 @@
+# robots.txt - TiendaOnline
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /admin
+Disallow: /checkout
+Disallow: /ordenes
+
+# Sitemaps
+Sitemap: https://www.tiendaonline.com/sitemap.xml
+
+# Crawl-delay (ser amable con los bots)
+Crawl-delay: 1

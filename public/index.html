@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Market Litoral - Marketplace de Santa Fe | Comprá y Vendé Online</title>
+  <meta name="description" content="Market Litoral: El marketplace de la provincia de Santa Fe. Comprá y vendé productos con envío regional. De santafesinos para santafesinos. Rosario, Santa Fe, Rafaela y más.">
+  <meta name="keywords" content="market litoral, marketplace santa fe, comprar online santa fe, vender online, ecommerce rosario, marketplace litoral, envios santa fe">
+  <meta name="author" content="Market Litoral">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <link rel="canonical" href="https://www.marketlitoral.com.ar/">
+  <meta name="geo.region" content="AR-S">
+  <meta name="geo.country" content="AR">
+  <meta name="language" content="es-AR">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Market Litoral">
+  <meta property="og:title" content="Market Litoral - El Amazon de nuestra tierra">
+  <meta property="og:description" content="Marketplace regional de Santa Fe. Comprá y vendé con confianza. Envíos a toda la provincia.">
+  <meta property="og:url" content="https://www.marketlitoral.com.ar/">
+  <meta property="og:locale" content="es_AR">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Market Litoral - El Amazon de nuestra tierra">
+  <meta name="twitter:description" content="Marketplace regional de Santa Fe. Comprá y vendé con confianza.">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230A192F'/><text x='50' y='68' font-size='52' font-weight='bold' text-anchor='middle' fill='%23FF6B00' font-family='Arial'>ML</text></svg>">
+
+  <link rel="preload" href="/css/styles.css" as="style">
+  <link rel="stylesheet" href="/css/styles.css">
+
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Organization","name":"Market Litoral","url":"https://www.marketlitoral.com.ar","description":"El Amazon de nuestra tierra. Marketplace regional de Santa Fe.","address":{"@type":"PostalAddress","addressCountry":"AR","addressRegion":"Santa Fe","addressLocality":"Rosario"}}
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebSite","name":"Market Litoral","url":"https://www.marketlitoral.com.ar","potentialAction":{"@type":"SearchAction","target":"https://www.marketlitoral.com.ar/catalogo?buscar={search_term_string}","query-input":"required name=search_term_string"}}
+  </script>
+  <script type="application/ld+json" id="breadcrumb-jsonld">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://www.marketlitoral.com.ar/"}]}
+  </script>
+  <script type="application/ld+json" id="product-jsonld">
+  {"@context":"https://schema.org","@type":"ItemList","name":"Productos Destacados","numberOfItems":0,"itemListElement":[]}
+  </script>
+</head>
+<body>
+
+  <header class="header" id="main-header">
+    <div class="header-container">
+      <a href="#" class="logo" onclick="app.navigate('home')">
+        <span class="logo-icon">🛒</span>
+        <span class="logo-text">Market Litoral</span>
+      </a>
+      <nav class="header-nav" id="main-nav">
+        <a href="#" class="nav-link" onclick="app.navigate('home')">Inicio</a>
+        <a href="#" class="nav-link" onclick="app.navigate('catalogo')">Catálogo</a>
+        <a href="#" class="nav-link" onclick="app.navigate('vender')">Vender</a>
+      </nav>
+      <div class="header-search">
+        <input type="text" id="header-search-input" placeholder="Buscar en Market Litoral..." onkeyup="app.handleSearch(event)">
+        <button class="search-btn" onclick="app.searchProducts()">🔍</button>
+      </div>
+      <div class="header-actions">
+        <button class="header-btn" id="btn-cart" onclick="app.toggleCart()">🛒 <span class="cart-count" id="cart-count">0</span></button>
+        <div id="user-actions"></div>
+      </div>
+      <button class="mobile-menu-btn" id="mobile-menu-btn" onclick="app.toggleMobileMenu()">☰</button>
+    </div>
+  </header>
+
+  <div class="regional-bar">
+    📍 Envíos a toda la provincia de Santa Fe ·
+    <select id="regional-ciudad" onchange="app.cambiarCiudad(this.value)"><option value="">Todas las ciudades</option></select>
+  </div>
+
+  <div class="cart-overlay hidden" id="cart-overlay" onclick="app.toggleCart()"></div>
+  <aside class="cart-sidebar hidden" id="cart-sidebar">
+    <div class="cart-header"><h3>🛒 Mi Carrito</h3><button class="cart-close" onclick="app.toggleCart()">✕</button></div>
+    <div class="cart-items" id="cart-items"><div class="cart-empty"><p>Tu carrito está vacío</p><button class="btn btn-primary btn-sm" onclick="app.navigate('catalogo'); app.toggleCart();">Ver Productos</button></div></div>
+    <div class="cart-footer hidden" id="cart-footer"><div class="cart-total"><span>Total:</span><span id="cart-total">$ 0,00</span></div><button class="btn btn-primary btn-full" onclick="app.navigate('checkout'); app.toggleCart();">Finalizar Compra</button></div>
+  </aside>
+
+  <main class="main-content" id="main-content">
+    <section id="page-home" class="page active">
+      <div class="hero"><div class="hero-content">
+        <h1>Market Litoral</h1>
+        <p>El Amazon de nuestra tierra · De santafesinos para santafesinos</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary btn-lg" onclick="app.navigate('catalogo')">Explorar Productos</button>
+          <button class="btn btn-secondary btn-lg" onclick="app.navigate('vender')">🏪 Quiero Vender</button>
+        </div>
+      </div></div>
+      <div class="container"><div class="section-header"><h2>⭐ Productos Destacados</h2><a href="#" class="link" onclick="app.navigate('catalogo')">Ver todos →</a></div><div class="product-grid" id="featured-products"></div></div>
+      <div class="container"><div class="section-header"><h2>🏷️ Categorías</h2></div><div class="category-grid" id="home-categories"></div></div>
+    </section>
+
+    <section id="page-catalogo" class="page"><div class="container"><div class="catalogo-layout">
+      <aside class="catalogo-filters"><h3>Filtros</h3>
+        <div class="filter-group"><label>Categoría</label><select id="filter-categoria" onchange="app.filterProducts()"><option value="">Todas</option></select></div>
+        <div class="filter-group"><label>Buscar</label><input type="text" id="filter-buscar" placeholder="Buscar..." onkeyup="app.filterProducts()"></div>
+        <div class="filter-group"><label>Ciudad</label><select id="filter-ciudad" onchange="app.filterProducts()"><option value="">Todas</option></select></div>
+        <div class="filter-group"><label><input type="checkbox" id="filter-ofertas" onchange="app.filterProducts()"> Solo ofertas</label></div>
+        <button class="btn btn-secondary btn-sm btn-full" onclick="app.clearFilters()">Limpiar filtros</button>
+      </aside>
+      <div class="catalogo-main"><div class="catalogo-header"><h2 id="catalogo-title">Todos los Productos</h2><span id="catalogo-count" class="text-muted"></span></div><div class="product-grid" id="catalogo-products"></div></div>
+    </div></div></section>
+
+    <section id="page-producto" class="page"><div class="container"><button class="btn btn-secondary btn-sm" onclick="app.goBack()">← Volver</button><div class="product-detail" id="product-detail"></div></div></section>
+
+    <section id="page-checkout" class="page"><div class="container"><h1>Finalizar Compra</h1><div class="checkout-layout">
+      <div class="checkout-form"><h3>📦 Datos de Envío</h3>
+        <div class="form-row"><div class="form-group"><label>Nombre completo *</label><input type="text" id="chk-nombre" placeholder="Tu nombre"></div><div class="form-group"><label>Email *</label><input type="email" id="chk-email" placeholder="tu@email.com"></div></div>
+        <div class="form-row"><div class="form-group"><label>Teléfono</label><input type="text" id="chk-telefono" placeholder="Tu teléfono"></div><div class="form-group"><label>Ciudad *</label><select id="chk-ciudad"><option value="">Seleccionar...</option></select></div></div>
+        <div class="form-group"><label>Dirección de envío *</label><input type="text" id="chk-direccion" placeholder="Calle, número, piso, depto"></div>
+        <div class="form-row"><div class="form-group"><label>Código Postal</label><input type="text" id="chk-cp" placeholder="CP"></div><div class="form-group"><label>Método de pago</label><select id="chk-pago"><option value="mercadopago">Mercado Pago</option><option value="efectivo">Efectivo / Transferencia</option></select></div></div>
+        <div class="form-group"><label>Notas del pedido</label><textarea id="chk-notas" rows="3" placeholder="Instrucciones especiales de envío..."></textarea></div>
+      </div>
+      <div class="checkout-summary"><h3>📋 Resumen</h3><div id="checkout-items"></div><div class="checkout-total"><strong>Total: <span id="checkout-total">$ 0,00</span></strong></div><button class="btn btn-primary btn-lg btn-full" onclick="app.placeOrder()">✅ Confirmar y Pagar</button></div>
+    </div></div></section>
+
+    <section id="page-order-confirm" class="page"><div class="container"><div class="order-confirm-box" id="order-confirm-box">
+      <div class="confirm-icon">✅</div><h1>¡Pedido Confirmado!</h1><p class="text-muted">Tu pedido ha sido registrado exitosamente</p>
+      <div id="order-confirm-details"></div><div id="payment-button-container"></div>
+      <button class="btn btn-primary btn-lg" onclick="app.navigate('mis-pedidos')">Ver Mis Pedidos</button>
+      <button class="btn btn-secondary btn-lg" onclick="app.navigate('home')">Seguir Comprando</button>
+    </div></div></section>
+
+    <section id="page-mis-pedidos" class="page"><div class="container"><h1>Mis Pedidos</h1><div id="mis-pedidos-list"></div></div></section>
+
+    <section id="page-auth" class="page"><div class="auth-container"><div class="auth-card">
+      <div class="auth-tabs"><button class="auth-tab active" onclick="app.showAuthTab('login')">Ingresar</button><button class="auth-tab" onclick="app.showAuthTab('register')">Registrarse</button></div>
+      <form id="login-form" onsubmit="app.handleLogin(event)"><div class="form-group"><label>Email</label><input type="email" id="login-email" placeholder="tu@email.com" required></div><div class="form-group"><label>Contraseña</label><input type="password" id="login-password" placeholder="Contraseña" required></div><button type="submit" class="btn btn-primary btn-lg btn-full">Ingresar</button><p id="login-error" class="auth-error hidden"></p></form>
+      <form id="register-form" class="hidden" onsubmit="app.handleRegister(event)"><div class="form-group"><label>Nombre</label><input type="text" id="reg-nombre" placeholder="Tu nombre" required></div><div class="form-group"><label>Email</label><input type="email" id="reg-email" placeholder="tu@email.com" required></div><div class="form-group"><label>Ciudad</label><select id="reg-ciudad"><option value="">Seleccionar...</option></select></div><div class="form-group"><label>Contraseña</label><input type="password" id="reg-password" placeholder="Mínimo 6 caracteres" required></div><button type="submit" class="btn btn-primary btn-lg btn-full">Crear Cuenta</button><p id="register-error" class="auth-error hidden"></p></form>
+    </div></div></section>
+
+    <section id="page-vender" class="page"><div class="container"><div id="vender-content"></div></div></section>
+
+    <section id="page-admin" class="page"><div class="admin-layout">
+      <aside class="admin-sidebar"><div class="admin-sidebar-header"><h3>⚙️ Admin</h3></div>
+        <nav class="admin-nav">
+          <a href="#" class="admin-nav-item active" onclick="app.showAdminTab('dashboard')">📊 Dashboard</a>
+          <a href="#" class="admin-nav-item" onclick="app.showAdminTab('productos')">📦 Productos</a>
+          <a href="#" class="admin-nav-item" onclick="app.showAdminTab('categorias')">🏷️ Categorías</a>
+          <a href="#" class="admin-nav-item" onclick="app.showAdminTab('tiendas')">🏪 Tiendas</a>
+          <a href="#" class="admin-nav-item" onclick="app.showAdminTab('ordenes')">📋 Órdenes</a>
+          <a href="#" class="admin-nav-item" onclick="app.showAdminTab('usuarios')">👥 Usuarios</a>
+        </nav>
+        <div class="admin-sidebar-footer"><button class="btn btn-secondary btn-sm btn-full" onclick="app.navigate('home')">← Volver</button></div>
+      </aside>
+      <div class="admin-main">
+        <div id="admin-dashboard" class="admin-section active"><h2>📊 Dashboard</h2><div class="stats-grid" id="stats-grid"></div><div class="admin-section-header"><h3>Últimas Órdenes</h3></div><div class="table-container" id="dashboard-orders"></div></div>
+        <div id="admin-productos" class="admin-section"><div class="admin-section-header"><h2>📦 Productos</h2><button class="btn btn-primary" onclick="app.showProductModal()">+ Nuevo</button></div><div class="table-container"><table class="data-table"><thead><tr><th>ID</th><th>Producto</th><th>Vendedor</th><th>Categoría</th><th>Precio</th><th>Stock</th><th>Acciones</th></tr></thead><tbody id="admin-productos-body"></tbody></table></div></div>
+        <div id="admin-categorias" class="admin-section"><div class="admin-section-header"><h2>🏷️ Categorías</h2><button class="btn btn-primary" onclick="app.showCategoryModal()">+ Nueva</button></div><div class="table-container"><table class="data-table"><thead><tr><th>ID</th><th>Icono</th><th>Nombre</th><th>Descripción</th><th>Acciones</th></tr></thead><tbody id="admin-categorias-body"></tbody></table></div></div>
+        <div id="admin-tiendas" class="admin-section"><div class="admin-section-header"><h2>🏪 Tiendas</h2></div><div class="table-container"><table class="data-table"><thead><tr><th>ID</th><th>Tienda</th><th>Vendedor</th><th>Ciudad</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="admin-tiendas-body"></tbody></table></div></div>
+        <div id="admin-ordenes" class="admin-section"><div class="admin-section-header"><h2>📋 Órdenes</h2><select id="admin-filter-estado" onchange="app.loadAdminOrders()" class="filter-select"><option value="">Todas</option><option value="pendiente">Pendiente</option><option value="confirmada">Confirmada</option><option value="enviada">Enviada</option><option value="entregada">Entregada</option><option value="cancelada">Cancelada</option></select></div><div class="table-container"><table class="data-table"><thead><tr><th>ID</th><th>Fecha</th><th>Cliente</th><th>Total</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="admin-ordenes-body"></tbody></table></div></div>
+        <div id="admin-usuarios" class="admin-section"><div class="admin-section-header"><h2>👥 Usuarios</h2><button class="btn btn-primary" onclick="app.showUserModal()">+ Nuevo</button></div><div class="table-container"><table class="data-table"><thead><tr><th>ID</th><th>Email</th><th>Nombre</th><th>Rol</th><th>Ciudad</th><th>Acciones</th></tr></thead><tbody id="admin-usuarios-body"></tbody></table></div></div>
+      </div>
+    </div></section>
+  </main>
+
+  <footer class="footer"><div class="container"><div class="footer-grid">
+    <div><h4>🛒 Market Litoral</h4><p style="color:rgba(255,255,255,0.6)">El Amazon de nuestra tierra.<br>De santafesinos para santafesinos.</p></div>
+    <div><h4>Navegación</h4><a href="#" onclick="app.navigate('home')">Inicio</a><a href="#" onclick="app.navigate('catalogo')">Catálogo</a><a href="#" onclick="app.navigate('vender')">Vender</a><a href="#" onclick="app.navigate('mis-pedidos')">Mis Pedidos</a></div>
+    <div><h4>Ayuda y Legal</h4><a href="#">Términos y condiciones</a><a href="#">Políticas de Devoluciones</a><a href="#">Defensa del Consumidor</a><a href="#">Privacidad</a><a href="#">Ayuda</a></div>
+  </div><div class="footer-bottom"><p>© 2026 Market Litoral · Hecho con ❤️ en Santa Fe, Argentina</p></div></div></footer>
+
+  <div class="modal-overlay hidden" id="modal-overlay"><div class="modal" id="modal"><div class="modal-header"><h3 id="modal-title">Título</h3><button class="modal-close" onclick="app.closeModal()">&times;</button></div><div class="modal-body" id="modal-body"></div><div class="modal-footer" id="modal-footer"><button class="btn btn-secondary" onclick="app.closeModal()">Cancelar</button><button class="btn btn-primary" id="modal-confirm">Guardar</button></div></div></div>
+  <div class="modal-overlay hidden" id="order-modal-overlay"><div class="modal modal-lg"><div class="modal-header"><h3>Detalle de Orden</h3><button class="modal-close" onclick="app.closeOrderModal()">&times;</button></div><div class="modal-body" id="order-modal-body"></div></div></div>
+
+  <div class="chat-widget">
+    <div class="chat-box hidden" id="chat-box">
+      <div class="chat-box-header">🤖 Litoral Bot · Soporte IA</div>
+      <div class="chat-messages" id="chat-messages"><div class="chat-msg bot">¡Hola! Soy Litoral Bot. ¿En qué puedo ayudarte hoy?</div></div>
+      <div class="chat-input-row"><input type="text" id="chat-input" placeholder="Escribí tu consulta..." onkeyup="if(event.key==='Enter')app.enviarChat()"><button onclick="app.enviarChat()">➤</button></div>
+    </div>
+    <button class="chat-toggle" onclick="document.getElementById('chat-box').classList.toggle('hidden')">💬</button>
+  </div>
+
+  <div class="toast-container" id="toast-container"></div>
+  <script src="/js/api.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

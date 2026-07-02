@@ -1,0 +1,41 @@
+# Render Blueprint - Market Litoral
+# Deploy automático desde GitHub
+
+services:
+  - type: web
+    name: market-litoral
+    runtime: node
+    plan: starter
+    region: oregon
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: market-litoral-db
+          property: connectionString
+      - key: BASE_URL
+        value: https://market-litoral.onrender.com
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+      - key: MP_ACCESS_TOKEN
+        sync: false
+      - key: MP_PUBLIC_KEY
+        sync: false
+      - key: ZAI_API_KEY
+        sync: false
+
+databases:
+  - name: market-litoral-db
+    databaseName: marketlitoral
+    plan: starter
+    region: oregon
